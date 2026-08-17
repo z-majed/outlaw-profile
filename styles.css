@@ -1,0 +1,542 @@
+/* ------------------------------------------------------------------ */
+/* Design tokens — the wild-west "wanted poster" palette.              */
+/* ------------------------------------------------------------------ */
+:root {
+  --radius: 0.25rem;
+
+  --background: oklch(0.24 0.03 55);
+  --foreground: oklch(0.28 0.05 55);
+  --card: oklch(0.93 0.05 82);
+  --card-foreground: oklch(0.28 0.05 55);
+
+  --primary: oklch(0.42 0.13 42);
+  --primary-foreground: oklch(0.95 0.05 85);
+  --secondary: oklch(0.86 0.06 80);
+  --secondary-foreground: oklch(0.3 0.06 50);
+  --muted-foreground: oklch(0.45 0.05 60);
+  --accent: oklch(0.63 0.15 55);
+
+  --destructive: oklch(0.48 0.19 28);
+  --destructive-foreground: oklch(0.96 0.03 85);
+
+  --border: oklch(0.6 0.07 60);
+  --input: oklch(0.75 0.05 78);
+
+  --ink: oklch(0.26 0.05 45);
+  --gold: oklch(0.72 0.15 75);
+  --sage: oklch(0.55 0.09 145);
+  --rust: oklch(0.5 0.17 35);
+
+  --font-display: "Rye", "Times New Roman", serif;
+  --font-body: "Special Elite", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout: full-bleed desert backdrop behind every page                */
+/* ------------------------------------------------------------------ */
+.page {
+  min-height: 100vh;
+  padding: 2.5rem 1rem;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-image: linear-gradient(oklch(0.2 0.04 45 / 0.6), oklch(0.2 0.04 45 / 0.8)),
+    url("assets/desert.jpg");
+}
+
+.page-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(oklch(0.2 0.04 45 / 0.55), oklch(0.2 0.04 45 / 0.75)),
+    url("assets/desert.jpg");
+}
+
+.page-inner {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.page-inner--narrow {
+  max-width: 28rem;
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Poster: the parchment card everything sits on                       */
+/* ------------------------------------------------------------------ */
+.poster {
+  position: relative;
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  background-color: oklch(0.93 0.05 82);
+  background-image: url("assets/parchment.jpg");
+  background-size: cover;
+  background-blend-mode: multiply;
+  border: 1px solid oklch(0.66 0.07 65);
+  box-shadow:
+    0 24px 60px -12px oklch(0 0 0 / 0.65),
+    inset 0 0 90px oklch(0.55 0.12 55 / 0.35);
+  animation: rise 0.6s ease-out both;
+}
+
+@media (min-width: 640px) {
+  .poster {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+.poster-frame {
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: var(--radius);
+  border: 1px solid oklch(0.26 0.05 45 / 0.25);
+  pointer-events: none;
+}
+
+.poster-content {
+  position: relative;
+}
+
+.poster-heading {
+  text-align: center;
+}
+
+.poster-heading h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .poster-heading h1 {
+    font-size: 3.75rem;
+  }
+}
+
+.poster-heading .sub {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: var(--muted-foreground);
+}
+
+.ink-rule {
+  height: 3px;
+  margin: 1rem auto 0;
+  max-width: 28rem;
+  width: 100%;
+  opacity: 0.55;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--ink) 12%,
+    var(--ink) 88%,
+    transparent
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Login form                                                           */
+/* ------------------------------------------------------------------ */
+.field {
+  margin-top: 1.25rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+}
+
+.field input {
+  margin-top: 0.5rem;
+  width: 100%;
+  border-radius: calc(var(--radius) - 0.15rem);
+  border: 2px solid oklch(0.26 0.05 45 / 0.5);
+  background: oklch(0.86 0.06 80 / 0.7);
+  color: var(--ink);
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.field input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.field input:focus {
+  border-color: var(--rust);
+}
+
+.form-error {
+  margin-top: 1.25rem;
+  border-radius: calc(var(--radius) - 0.15rem);
+  border: 2px solid oklch(0.48 0.19 28 / 0.6);
+  background: oklch(0.48 0.19 28 / 0.1);
+  color: var(--destructive);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.btn-primary {
+  margin-top: 1.25rem;
+  width: 100%;
+  border-radius: calc(var(--radius) - 0.15rem);
+  border: 2px solid oklch(0.26 0.05 45 / 0.6);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--rust);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-ghost {
+  border-radius: calc(var(--radius) - 0.15rem);
+  border: 2px solid oklch(0.26 0.05 45 / 0.5);
+  background: oklch(0.86 0.06 80 / 0.6);
+  color: var(--ink);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  font-family: inherit;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.form-footer {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ------------------------------------------------------------------ */
+/* Profile page                                                         */
+/* ------------------------------------------------------------------ */
+.identity {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.identity .name {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.identity .alias {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--muted-foreground);
+  margin: 0.25rem 0 0;
+}
+
+.stat-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.stat {
+  border-radius: calc(var(--radius) - 0.15rem);
+  border: 2px solid oklch(0.26 0.05 45 / 0.4);
+  background: oklch(0.86 0.06 80 / 0.5);
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+
+.stat .value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.stat .label {
+  margin-top: 0.25rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted-foreground);
+}
+
+.section {
+  margin-top: 2.5rem;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .section h2 {
+    font-size: 1.875rem;
+  }
+}
+
+.section .ink-rule {
+  margin: 0.75rem auto 1.5rem;
+}
+
+.caption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.caption.error {
+  color: var(--destructive);
+}
+
+.two-col {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .two-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ratio-row {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.lang-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* .lang-legend li {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+} */
+
+.lang-legend .swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+}
+
+.col h2 {
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.col .ink-rule {
+  width: 10rem;
+  margin: 0.75rem auto 1.25rem;
+}
+
+.donut-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.donut-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.donut-legend .swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.donut-legend .name {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+.donut-legend .amount {
+  color: var(--muted-foreground);
+}
+
+.skills-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skill-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+
+.skill-row .skill-name {
+  text-transform: capitalize;
+}
+
+.skill-row .amount {
+  color: var(--muted-foreground);
+}
+
+.skill-track {
+  margin-top: 0.25rem;
+  height: 0.5rem;
+  border-radius: calc(var(--radius) - 0.15rem);
+  background: oklch(0.26 0.05 45 / 0.1);
+}
+
+.skill-fill {
+  height: 100%;
+  border-radius: calc(var(--radius) - 0.15rem);
+  background: var(--rust);
+}
+
+.status-text {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--ink);
+}
+
+.status-text.error {
+  color: var(--destructive);
+}
+
+/* ------------------------------------------------------------------ */
+/* Error page — a "MISSING" poster shown for auth / fetch failures     */
+/* ------------------------------------------------------------------ */
+.poster--error {
+  border-color: oklch(0.48 0.19 28 / 0.55);
+  box-shadow:
+    0 24px 60px -12px oklch(0 0 0 / 0.65),
+    inset 0 0 90px oklch(0.48 0.19 28 / 0.18);
+}
+
+.ink-danger {
+  color: var(--destructive) !important;
+}
+
+.poster--error .form-error {
+  text-align: center;
+}
+
+.error-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.error-actions .btn-primary,
+.error-actions .btn-ghost {
+  flex: 1;
+  margin-top: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Chart animations, shared by the SVG chart components                */
+/* ------------------------------------------------------------------ */
+@keyframes draw-in {
+  from {
+    stroke-dashoffset: var(--dash, 1200);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
