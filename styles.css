@@ -540,3 +540,39 @@ h3 {
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Trail music toggle — floating wanted-poster style button.           */
+/* ------------------------------------------------------------------ */
+.music-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+
+  border-radius: calc(var(--radius) - 0.15rem);
+  border: 2px solid oklch(0.26 0.05 45 / 0.5);
+  background: var(--card);
+  color: var(--ink);
+
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.9rem;
+
+  cursor: pointer;
+  box-shadow: 0 2px 6px oklch(0.1 0.02 45 / 0.35);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.music-toggle:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transform: translateY(-1px);
+}
+
+.music-toggle.is-on {
+  background: var(--sage);
+  color: var(--primary-foreground);
+  border-color: var(--sage);
+}
