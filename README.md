@@ -39,3 +39,25 @@ python3 -m http.server 8000
 - `assets/desert.jpg`, `assets/parchment.jpg` — background art.
 
 No dependencies, no bundler — just a static file server.
+
+## Hosting on GitHub Pages
+
+This is a static site (no build step), so GitHub Pages can serve it directly.
+
+1. Create a new repository on GitHub (public), don't initialize it with a README.
+2. From this project folder, push it up:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+   git push -u origin main
+   ```
+3. In the repo on GitHub, go to **Settings → Pages**.
+4. Under "Build and deployment", set **Source** to "Deploy from a branch", pick the **main** branch and **/ (root)** folder, then **Save**.
+5. Wait a minute or two, then refresh the Pages settings screen — it'll show a green banner with your live URL, something like:
+   `https://YOUR-USERNAME.github.io/YOUR-REPO/`
+6. Open that URL and confirm login/profile/logout all work the same as local — the app talks directly to `learn.reboot01.com` from the browser, so no server-side config is needed.
+
+Note: if you rename the repo or move it to an organization, the Pages URL changes accordingly — check Settings → Pages again to get the current link.
